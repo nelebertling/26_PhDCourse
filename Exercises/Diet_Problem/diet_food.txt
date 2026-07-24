@@ -1,0 +1,65 @@
+Food;Serving;Price;Min;Max
+Frozen Broccoli;10 Oz Pkg;0.16;0;10
+Carrots, Raw;1/2 Cup Shredded;0.07;0;10
+Celery, Raw;1 Stalk;0.04;0;10
+Frozen Corn;1/2 Cup;0.18;0;10
+Lettuce, Iceberg,Raw;1 Leaf;0.02;0;10
+Peppers, Sweet, Raw;1 Pepper;0.53;0;10
+Potatoes, Baked;1/2 Cup;0.06;0;10
+Tofu;1/4 block;0.31;0;10
+Roasted Chicken;1 lb chicken;0.84;0;10
+Spaghetti W/ Sauce;1 1/2 Cup;0.78;0;10
+Tomato,Red,Ripe,Raw;1 Tomato, 2-3/5 In;0.27;0;10
+Apple, Raw, w/Skin;1 Fruit,3/Lb,Wo/Rf;0.24;0;10
+Banana;1 Fruit;0.15;0;10
+Grapes;10 Grapes;0.32;0;10
+Kiwifruit, Raw, Fresh;1 Medium;0.49;0;10
+Oranges;1 Medium, 2-5/8 Diam;0.15;0;10
+Bagels;1 Oz;0.16;0;10
+Wheat Bread;1 Sl;0.05;0;10
+White Bread;1 Sl;0.06;0;10
+Oatmeal Cookies;1 Cookie;0.09;0;10
+Apple Pie;1 Oz;0.16;0;10
+Chocolate Chip Cookies;1 Cookie;0.03;0;10
+Butter, Regular;1 Pat;0.05;0;10
+Cheddar Cheese;1 Oz;0.25;0;10
+3,3% Fat, Whole Milk;1 C;0.16;0;10
+2% Lowfat Milk;1 C;0.23;0;10
+Skim Milk;1 C;0.13;0;10
+Poached Eggs;Lrg Egg;0.08;0;10
+Scrambled Eggs;1 Egg;0.11;0;10
+Bologna, Turkey;1 Oz;0.15;0;10
+Frankfurter, Beef;1 Frankfurter;0.27;0;10
+Ham, Sliced, Extralean;1 Sl,6-1/4x4x1/16 In;0.33;0;10
+Kielbasa, Pork;1 Sl,6x3-3/4x1/16 In;0.15;0;10
+Cap'N Crunch;1 Oz;0.31;0;10
+Cheerios;1 Oz;0.28;0;10
+Corn Flakes, Kellogg'S;1 Oz;0.28;0;10
+Raisin Bran, Kellogg'S;1,3 Oz;0.34;0;10
+Rice Krispies;1 Oz;0.32;0;10
+Special K;1 Oz;0.38;0;10
+Oatmeal;1 C;0.82;0;10
+Malt-O-Meal, Choc;1 C;0.52;0;10
+Pizza w/Pepperoni;1 Slice;0.44;0;10
+Taco;1 Small Taco;0.59;0;10
+Hamburger w/Toppings;1 Burger;0.83;0;10
+Hotdog, Plain;1 Hotdog;0.31;0;10
+Couscous;1/2 Cup;0.39;0;10
+White Rice;1/2 Cup;0.08;0;10
+Macaroni, cooked;1/2 Cup;0.17;0;10
+Peanut Butter;2 Tbsp;0.07;0;10
+Pork;4 Oz;0.81;0;10
+Sardines in Oil;2 Sardines;0.45;0;10
+White Tuna in Water;3 Oz;0.69;0;10
+Popcorn, Air-Popped;1 Oz;0.04;0;10
+Potato Chips, BBQ;1 Oz;0.22;0;10
+Pretzels;1 Oz;0.12;0;10
+Tortilla Chips;1 Oz;0.19;0;10
+Chicken Noodle Soup;1 C (8 Fl Oz);0.39;0;10
+Splt Pea&Ham Soup;1 C (8 Fl Oz);0.67;0;10
+Veggie Beef Soup;1 C (8 Fl Oz);0.71;0;10
+New Eng Clam Chwd;1 C (8 Fl Oz);0.75;0;10
+Tomato Soup;1 C (8 Fl Oz);0.39;0;10
+New Eng Clam Chwd, w/Mlk;1 C (8 Fl Oz);0.99;0;10
+Crm Mshrm Soup, w/Mlk;1 C (8 Fl Oz);0.65;0;10
+Bean Bacon Soup, w/Watr;1 C (8 Fl Oz);0.67;0;10

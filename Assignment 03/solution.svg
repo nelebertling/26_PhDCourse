@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" font-family="sans-serif">
+  <rect width="800" height="500" fill="#dce9f5"/>
+  <defs>
+    <marker id="arrow_e41a1c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#e41a1c"/>
+</marker>
+    <marker id="arrow_377eb8" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#377eb8"/>
+</marker>
+    <marker id="arrow_4daf4a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#4daf4a"/>
+</marker>
+    <marker id="arrow_984ea3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#984ea3"/>
+</marker>
+    <marker id="arrow_ff7f00" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#ff7f00"/>
+</marker>
+    <marker id="arrow_a65628" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#a65628"/>
+</marker>
+    <marker id="arrow_f781bf" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#f781bf"/>
+</marker>
+    <marker id="arrow_999999" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#999999"/>
+</marker>
+  </defs>
+  <path d="M 216.73817649926866 111.15853658536585 Q 182.35154937399878 126.77736853669298 176.6747927840078 164.1158536585366"
+fill="none" stroke="#e41a1c" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_e41a1c)"/>
+  <text x="182.4" y="122.8" font-size="12" fill="#e41a1c" text-anchor="middle">$32k</text>
+  <path d="M 176.6747927840078 164.1158536585366 Q 211.06141990927765 148.49702170720946 216.73817649926866 111.15853658536585"
+fill="none" stroke="#e41a1c" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_e41a1c)"/>
+  <text x="211.1" y="144.5" font-size="12" fill="#e41a1c" text-anchor="middle">$32k</text>
+  <path d="M 94.13456850316919 255.21341463414632 Q 148.74367996402214 221.75062178200744 176.6747927840078 164.1158536585366"
+fill="none" stroke="#377eb8" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_377eb8)"/>
+  <text x="148.7" y="217.8" font-size="12" fill="#377eb8" text-anchor="middle">$51k</text>
+  <path d="M 176.6747927840078 164.1158536585366 Q 434.2343651192433 293.0466476678594 705.8654314968308 388.8414634146341"
+fill="none" stroke="#377eb8" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_377eb8)"/>
+  <text x="434.2" y="289.0" font-size="12" fill="#377eb8" text-anchor="middle">$223k</text>
+  <path d="M 216.73817649926866 111.15853658536585 Q 384.5518006763294 175.7160132724651 561.862506094588 205.548780487805"
+fill="none" stroke="#377eb8" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_377eb8)"/>
+  <text x="384.6" y="171.7" font-size="12" fill="#377eb8" text-anchor="middle">$167k</text>
+  <path d="M 561.862506094588 205.548780487805 Q 326.09793238686035 212.48172044979069 94.13456850316919 255.21341463414632"
+fill="none" stroke="#377eb8" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_377eb8)"/>
+  <text x="326.1" y="208.5" font-size="12" fill="#377eb8" text-anchor="middle">$211k</text>
+  <path d="M 705.8654314968308 388.8414634146341 Q 470.1884015543542 234.34661749421926 216.73817649926866 111.15853658536585"
+fill="none" stroke="#377eb8" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_377eb8)"/>
+  <text x="470.2" y="230.3" font-size="12" fill="#377eb8" text-anchor="middle">$215k</text>
+  <circle cx="94.13456850316919" cy="255.21341463414632" r="7" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="94.13456850316919" y="242.21341463414632" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">ALG</text>
+  <circle cx="176.6747927840078" cy="164.1158536585366" r="7" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="176.6747927840078" y="151.1158536585366" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">VAL</text>
+  <circle cx="216.73817649926866" cy="111.15853658536585" r="7" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="216.73817649926866" y="98.15853658536585" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">BAR</text>
+  <circle cx="561.862506094588" cy="205.548780487805" r="7" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="561.862506094588" y="192.548780487805" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">PIR</text>
+  <circle cx="705.8654314968308" cy="388.8414634146341" r="7" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="705.8654314968308" y="375.8414634146341" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">PSD</text>
+  <rect x="570" y="70" width="155" height="60" rx="5" fill="white" stroke="#aaa" stroke-width="1" opacity="0.9"/>
+  <text x="578" y="85" font-size="13" font-weight="bold" fill="#222">Active Services</text>
+  <rect x="578" y="96" width="14" height="10" fill="#e41a1c" rx="2"/>
+  <text x="597" y="105" font-size="12" fill="#222">V2000: $93k</text>
+  <rect x="578" y="116" width="14" height="10" fill="#377eb8" rx="2"/>
+  <text x="597" y="125" font-size="12" fill="#222">V4000: $912k</text>
+</svg>

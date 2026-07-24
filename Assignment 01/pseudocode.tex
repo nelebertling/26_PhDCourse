@@ -1,0 +1,140 @@
+% pseudocode.tex — Stowage Planning MIP: objective and constraints
+% Required packages (add to preamble):
+%   \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+%   \usepackage{amsmath,amssymb}
+
+% ─── Task 1 ────────────────────────────────────────────────────────────────
+\begin{algorithm}[H]
+\caption{Stowage Planning MIP --- Task 1 (Makespan Minimisation)}
+\DontPrintSemicolon
+\SetKwBlock{Obj}{Minimise:}{}
+\SetKwBlock{St}{Subject to:}{}
+
+\KwIn{%
+  Containers $\mathcal{C}$;\;
+  ship geometry $(\mathcal{B},\mathcal{S},\mathcal{K})$;\;
+  crane splits $\mathcal{B}_1,\mathcal{B}_2$;\;
+  weights $W_c$, loading times $T_{bc}$, ports $d_c$, reefer flags $r_c$;\;
+  bay/stack coordinates $\ell_i, \tau_j$;\;
+  limits $\mathrm{LLCG}=3$, $\mathrm{LTCG}=0.07$
+}
+\KwOut{Assignment $x_{ijkc}\in\{0,1\}$, makespan $M\ge 0$}
+
+\BlankLine
+\Obj{%
+  $\displaystyle\min\;M$\;
+}
+
+\BlankLine
+\St{%
+  \tcp{C1 -- each container placed exactly once}
+  $\displaystyle\sum_{i,j,k} x_{ijkc} = 1
+    \qquad\forall\,c\in\mathcal{C}$\;
+
+  \BlankLine
+  \tcp{C2 -- each cell holds at most one container}
+  $\displaystyle\sum_{c} x_{ijkc} \le 1
+    \qquad\forall\,i\in\mathcal{B},\,j\in\mathcal{S},\,k\in\mathcal{K}$\;
+
+  \BlankLine
+  \tcp{C3 -- no floating containers (support)}
+  $\displaystyle\sum_{c} x_{ijkc} \le \sum_{c} x_{ij(k-1)c}
+    \qquad\forall\,i,j,\,k\ge 2$\;
+
+  \BlankLine
+  \tcp{C4 -- heavier containers may not rest on lighter ones}
+  $x_{ijkc} + x_{ijk'c'} \le 1
+    \qquad\forall\,c,c': W_c > W_{c'},\;\forall\,i,j,\,k > k'$\;
+
+  \BlankLine
+  \tcp{C5 -- reefer containers only in powered cells}
+  $x_{ijkc} \le R_{ijk}
+    \qquad\forall\,c: r_c=1,\;\forall\,i,j,k$\;
+
+  \BlankLine
+  \tcp{C6 -- longitudinal centre of gravity (LCG)}
+  $\displaystyle
+    -\mathrm{LLCG}\!\cdot\!\textstyle\sum_c W_c
+    \;\le\;
+    \sum_{i,j,k,c}\ell_i W_c x_{ijkc}
+    \;\le\;
+    \mathrm{LLCG}\!\cdot\!\textstyle\sum_c W_c$\;
+
+  \BlankLine
+  \tcp{C7 -- transversal centre of gravity (TCG)}
+  $\displaystyle
+    -\mathrm{LTCG}\!\cdot\!\textstyle\sum_c W_c
+    \;\le\;
+    \sum_{i,j,k,c}\tau_j W_c x_{ijkc}
+    \;\le\;
+    \mathrm{LTCG}\!\cdot\!\textstyle\sum_c W_c$\;
+
+  \BlankLine
+  \tcp{C8 -- makespan lower-bounds both cranes}
+  $\displaystyle\sum_{i\in\mathcal{B}_1,j,k,c} T_{ic}\,x_{ijkc} \le M$\;
+  $\displaystyle\sum_{i\in\mathcal{B}_2,j,k,c} T_{ic}\,x_{ijkc} \le M$\;
+
+  \BlankLine
+  \tcp{C9 -- domains}
+  $x_{ijkc}\in\{0,1\}\;\forall\,i,j,k,c;\quad M\ge 0$\;
+}
+\end{algorithm}
+
+% ─── Task 2 extension ──────────────────────────────────────────────────────
+\begin{algorithm}[H]
+\caption{Stowage Planning MIP --- Task 2 Extension (Overstowage)}
+\DontPrintSemicolon
+\SetKwBlock{Add}{Additional variable:}{}
+\SetKwBlock{Obj}{Revised objective:}{}
+\SetKwBlock{St}{Additional constraint:}{}
+
+\Add{%
+  $o_c\in\{0,1\}$: 1 if container $c$ is overstowing\;
+}
+
+\BlankLine
+\Obj{%
+  $\displaystyle\min\;M + 30\cdot\sum_{c\in\mathcal{C}} o_c$\;
+}
+
+\BlankLine
+\St{%
+  \tcp{C10 -- overstowage indicator: $c$ above $c'$ with earlier port}
+  $o_c \ge x_{ijkc} + x_{ijk'c'} - 1
+    \qquad\forall\,c,c': d_{c'}\prec d_c,\;\forall\,i,j,\,k>k'$\;
+
+  \BlankLine
+  \tcp{domain}
+  $o_c\in\{0,1\}\quad\forall\,c\in\mathcal{C}$\;
+}
+\end{algorithm}
+
+% ─── Task 3 extension ──────────────────────────────────────────────────────
+\begin{algorithm}[H]
+\caption{Stowage Planning MIP --- Task 3 Extension (Port Diversity)}
+\DontPrintSemicolon
+\SetKwBlock{Add}{Additional variable:}{}
+\SetKwBlock{Obj}{Revised objective:}{}
+\SetKwBlock{St}{Additional constraint:}{}
+
+\Add{%
+  $q_{ijp}\in\{0,1\}$: 1 if port $p$ appears in column $(i,j)$\;
+}
+
+\BlankLine
+\Obj{%
+  $\displaystyle\min\;M + \alpha\sum_{i\in\mathcal{B}}\sum_{j\in\mathcal{S}}
+    \sum_{p\in\mathcal{P}} q_{ijp}
+  \qquad(\alpha\in\{10,30,60\}\ \text{tested})$\;
+}
+
+\BlankLine
+\St{%
+  \tcp{C11 -- port presence in each column}
+  $q_{ijp} \ge x_{ijkc}
+    \qquad\forall\,c: d_c=p,\;\forall\,k,\,i,\,j$\;
+
+  \BlankLine
+  $q_{ijp}\in\{0,1\}\quad\forall\,i,j,p$\;
+}
+\end{algorithm}

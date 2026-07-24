@@ -1,0 +1,13 @@
+case=stowCaseB
+task=2
+objective=7172.0000
+runtime=60.0629
+gap=0.070413
+lcg=-0.6570
+tcg=-0.1178
+loading_time=7172.0
+qc1_moves=48
+qc2_moves=48
+overstowage_time=270.0
+makespan=7172.0
+timestamp=2026-06-24T13:29:05.983

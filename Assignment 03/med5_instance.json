@@ -1,0 +1,369 @@
+{
+  "instance_name": "med5_instance",
+  "description": "Reduced teaching instance with 5 Mediterranean ports for faster experimentation.",
+  "time_unit": "week",
+  "demand_unit": "TEU",
+  "distance_unit": "nautical_miles",
+  "currency": "USD",
+  "assumptions": {
+    "network_scope": "8 major Mediterranean container terminals",
+    "arc_construction": "Use directed arcs. Build A by adding both directions for each pair in undirected_distances_nm.",
+    "service_frequency": "One weekly service cycle per activated service",
+    "sailing_cost_model": "linear_in_distance_with_fixed_departure_cost"
+  },
+  "terminals": [
+    {
+      "id": "ALG",
+      "name": "Algeciras",
+      "country": "Spain"
+    },
+    {
+      "id": "VAL",
+      "name": "Valencia",
+      "country": "Spain"
+    },
+    {
+      "id": "BAR",
+      "name": "Barcelona",
+      "country": "Spain"
+    },
+    {
+      "id": "PIR",
+      "name": "Piraeus",
+      "country": "Greece"
+    },
+    {
+      "id": "PSD",
+      "name": "Port Said",
+      "country": "Egypt"
+    }
+  ],
+  "vessel_classes": [
+    {
+      "id": "V4000",
+      "capacity_teu": 4000,
+      "fixed_cost_usd_per_arc": 25000,
+      "variable_cost_usd_per_nm": 120
+    },
+    {
+      "id": "V2000",
+      "capacity_teu": 2000,
+      "fixed_cost_usd_per_arc": 18000,
+      "variable_cost_usd_per_nm": 85
+    }
+  ],
+  "fleet_availability": {
+    "V4000": 3,
+    "V2000": 4
+  },
+  "cost_formula": {
+    "expression": "cost_ij_v = fixed_cost_usd_per_arc(v) + variable_cost_usd_per_nm(v) * distance_nm_ij",
+    "note": "Larger vessels are more expensive per sailing leg but typically cheaper per TEU-mile on long arcs."
+  },
+  "undirected_distances_nm": [
+    {
+      "i": "ALG",
+      "j": "VAL",
+      "distance_nm": 220
+    },
+    {
+      "i": "ALG",
+      "j": "BAR",
+      "distance_nm": 430
+    },
+    {
+      "i": "ALG",
+      "j": "PIR",
+      "distance_nm": 1550
+    },
+    {
+      "i": "ALG",
+      "j": "PSD",
+      "distance_nm": 1900
+    },
+    {
+      "i": "VAL",
+      "j": "BAR",
+      "distance_nm": 160
+    },
+    {
+      "i": "VAL",
+      "j": "PIR",
+      "distance_nm": 1250
+    },
+    {
+      "i": "VAL",
+      "j": "PSD",
+      "distance_nm": 1650
+    },
+    {
+      "i": "BAR",
+      "j": "PIR",
+      "distance_nm": 1180
+    },
+    {
+      "i": "BAR",
+      "j": "PSD",
+      "distance_nm": 1580
+    },
+    {
+      "i": "PIR",
+      "j": "PSD",
+      "distance_nm": 760
+    }
+  ],
+  "commodities": [
+    {
+      "id": "K01",
+      "origin": "ALG",
+      "destination": "PIR",
+      "demand_teu": 1404
+    },
+    {
+      "id": "K02",
+      "origin": "PIR",
+      "destination": "ALG",
+      "demand_teu": 774
+    },
+    {
+      "id": "K03",
+      "origin": "ALG",
+      "destination": "PSD",
+      "demand_teu": 1116
+    },
+    {
+      "id": "K04",
+      "origin": "PSD",
+      "destination": "ALG",
+      "demand_teu": 540
+    },
+    {
+      "id": "K05",
+      "origin": "VAL",
+      "destination": "PSD",
+      "demand_teu": 1260
+    },
+    {
+      "id": "K06",
+      "origin": "PSD",
+      "destination": "VAL",
+      "demand_teu": 648
+    },
+    {
+      "id": "K07",
+      "origin": "BAR",
+      "destination": "PIR",
+      "demand_teu": 1152
+    },
+    {
+      "id": "K08",
+      "origin": "PIR",
+      "destination": "BAR",
+      "demand_teu": 702
+    },
+    {
+      "id": "K15",
+      "origin": "BAR",
+      "destination": "PSD",
+      "demand_teu": 540
+    },
+    {
+      "id": "K16",
+      "origin": "PSD",
+      "destination": "BAR",
+      "demand_teu": 396
+    }
+  ],
+  "directed_arcs": [
+    {
+      "i": "ALG",
+      "j": "VAL",
+      "distance_nm": 220,
+      "cost_usd_by_class": {
+        "V4000": 51400,
+        "V2000": 36700
+      }
+    },
+    {
+      "i": "ALG",
+      "j": "BAR",
+      "distance_nm": 430,
+      "cost_usd_by_class": {
+        "V4000": 76600,
+        "V2000": 54550
+      }
+    },
+    {
+      "i": "ALG",
+      "j": "PIR",
+      "distance_nm": 1550,
+      "cost_usd_by_class": {
+        "V4000": 211000,
+        "V2000": 149750
+      }
+    },
+    {
+      "i": "ALG",
+      "j": "PSD",
+      "distance_nm": 1900,
+      "cost_usd_by_class": {
+        "V4000": 253000,
+        "V2000": 179500
+      }
+    },
+    {
+      "i": "VAL",
+      "j": "ALG",
+      "distance_nm": 220,
+      "cost_usd_by_class": {
+        "V4000": 51400,
+        "V2000": 36700
+      }
+    },
+    {
+      "i": "VAL",
+      "j": "BAR",
+      "distance_nm": 160,
+      "cost_usd_by_class": {
+        "V4000": 44200,
+        "V2000": 31600
+      }
+    },
+    {
+      "i": "VAL",
+      "j": "PIR",
+      "distance_nm": 1250,
+      "cost_usd_by_class": {
+        "V4000": 175000,
+        "V2000": 124250
+      }
+    },
+    {
+      "i": "VAL",
+      "j": "PSD",
+      "distance_nm": 1650,
+      "cost_usd_by_class": {
+        "V4000": 223000,
+        "V2000": 158250
+      }
+    },
+    {
+      "i": "BAR",
+      "j": "ALG",
+      "distance_nm": 430,
+      "cost_usd_by_class": {
+        "V4000": 76600,
+        "V2000": 54550
+      }
+    },
+    {
+      "i": "BAR",
+      "j": "VAL",
+      "distance_nm": 160,
+      "cost_usd_by_class": {
+        "V4000": 44200,
+        "V2000": 31600
+      }
+    },
+    {
+      "i": "BAR",
+      "j": "PIR",
+      "distance_nm": 1180,
+      "cost_usd_by_class": {
+        "V4000": 166600,
+        "V2000": 118300
+      }
+    },
+    {
+      "i": "BAR",
+      "j": "PSD",
+      "distance_nm": 1580,
+      "cost_usd_by_class": {
+        "V4000": 214600,
+        "V2000": 152300
+      }
+    },
+    {
+      "i": "PIR",
+      "j": "ALG",
+      "distance_nm": 1550,
+      "cost_usd_by_class": {
+        "V4000": 211000,
+        "V2000": 149750
+      }
+    },
+    {
+      "i": "PIR",
+      "j": "VAL",
+      "distance_nm": 1250,
+      "cost_usd_by_class": {
+        "V4000": 175000,
+        "V2000": 124250
+      }
+    },
+    {
+      "i": "PIR",
+      "j": "BAR",
+      "distance_nm": 1180,
+      "cost_usd_by_class": {
+        "V4000": 166600,
+        "V2000": 118300
+      }
+    },
+    {
+      "i": "PIR",
+      "j": "PSD",
+      "distance_nm": 760,
+      "cost_usd_by_class": {
+        "V4000": 116200,
+        "V2000": 82600
+      }
+    },
+    {
+      "i": "PSD",
+      "j": "ALG",
+      "distance_nm": 1900,
+      "cost_usd_by_class": {
+        "V4000": 253000,
+        "V2000": 179500
+      }
+    },
+    {
+      "i": "PSD",
+      "j": "VAL",
+      "distance_nm": 1650,
+      "cost_usd_by_class": {
+        "V4000": 223000,
+        "V2000": 158250
+      }
+    },
+    {
+      "i": "PSD",
+      "j": "BAR",
+      "distance_nm": 1580,
+      "cost_usd_by_class": {
+        "V4000": 214600,
+        "V2000": 152300
+      }
+    },
+    {
+      "i": "PSD",
+      "j": "PIR",
+      "distance_nm": 760,
+      "cost_usd_by_class": {
+        "V4000": 116200,
+        "V2000": 82600
+      }
+    }
+  ],
+  "pricing_parameters": {
+    "fixed_service_cost_usd_by_class": {
+      "V4000": 45000,
+      "V2000": 30000
+    },
+    "max_visited_ports_by_class": {
+      "V4000": 6,
+      "V2000": 6
+    }
+  }
+}

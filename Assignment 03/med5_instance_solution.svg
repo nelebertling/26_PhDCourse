@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" font-family="sans-serif">
+  <rect width="800" height="500" fill="#eef4fa"/>
+  <defs>
+    <marker id="arrow_e41a1c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#e41a1c"/>
+</marker>
+    <marker id="arrow_377eb8" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#377eb8"/>
+</marker>
+    <marker id="arrow_4daf4a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#4daf4a"/>
+</marker>
+    <marker id="arrow_984ea3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#984ea3"/>
+</marker>
+    <marker id="arrow_ff7f00" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#ff7f00"/>
+</marker>
+    <marker id="arrow_a65628" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#a65628"/>
+</marker>
+    <marker id="arrow_f781bf" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#f781bf"/>
+</marker>
+    <marker id="arrow_999999" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+  <path d="M0,0 L0,6 L8,3 z" fill="#999999"/>
+</marker>
+  </defs>
+  <path d="M 194.52462213554364 80.30487804878048 Q 157.27710619847858 102.40499618076736 149.60507069722087 145.03048780487802"
+fill="none" stroke="#e41a1c" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_e41a1c)"/>
+  <text x="144.1" y="93.3" font-size="18" font-weight="bold" fill="#e41a1c" text-anchor="middle"
+transform="rotate(304.8 144.1 93.3)"
+style="paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round;">$32k</text>
+  <path d="M 149.60507069722087 145.03048780487802 Q 186.8525866342859 122.93036967289116 194.52462213554364 80.30487804878048"
+fill="none" stroke="#e41a1c" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_e41a1c)"/>
+  <text x="200.0" y="132.1" font-size="18" font-weight="bold" fill="#e41a1c" text-anchor="middle"
+transform="rotate(-55.2 200.0 132.1)"
+style="paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round;">$32k</text>
+  <path d="M 57.059970745977566 256.3719512195122 Q 117.17513365767078 212.2069601273013 149.60507069722087 145.03048780487802"
+fill="none" stroke="#377eb8" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_377eb8)"/>
+  <text x="129.5" y="222.4" font-size="18" font-weight="bold" fill="#377eb8" text-anchor="middle"
+transform="rotate(-50.3 129.5 222.4)"
+style="paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round;">$51k</text>
+  <path d="M 149.60507069722087 145.03048780487802 Q 438.71094867303594 298.6974975822515 742.9400292540224 419.6951219512195"
+fill="none" stroke="#377eb8" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_377eb8)"/>
+  <text x="432.0" y="313.2" font-size="18" font-weight="bold" fill="#377eb8" text-anchor="middle"
+transform="rotate(24.8 432.0 313.2)"
+style="paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round;">$223k</text>
+  <path d="M 194.52462213554364 80.30487804878048 Q 382.86066256519524 155.23750395604011 581.4822038030228 195.67073170731723"
+fill="none" stroke="#377eb8" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_377eb8)"/>
+  <text x="378.3" y="170.6" font-size="18" font-weight="bold" fill="#377eb8" text-anchor="middle"
+transform="rotate(16.6 378.3 170.6)"
+style="paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round;">$167k</text>
+  <path d="M 581.4822038030228 195.67073170731723 Q 317.2014280046525 208.14072317134404 57.059970745977566 256.3719512195122"
+fill="none" stroke="#377eb8" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_377eb8)"/>
+  <text x="315.4" y="192.2" font-size="18" font-weight="bold" fill="#377eb8" text-anchor="middle"
+transform="rotate(353.4 315.4 192.2)"
+style="paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round;">$211k</text>
+  <path d="M 742.9400292540224 419.6951219512195 Q 478.2045898859397 234.6939158798558 194.52462213554364 80.30487804878048"
+fill="none" stroke="#377eb8" stroke-width="2.2" opacity="0.85"
+marker-end="url(#arrow_377eb8)"/>
+  <text x="486.6" y="221.1" font-size="18" font-weight="bold" fill="#377eb8" text-anchor="middle"
+transform="rotate(31.8 486.6 221.1)"
+style="paint-order:stroke; stroke:white; stroke-width:4px; stroke-linejoin:round;">$215k</text>
+  <circle cx="57.059970745977566" cy="256.3719512195122" r="7" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="57.059970745977566" y="243.3719512195122" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">ALG</text>
+  <circle cx="149.60507069722087" cy="145.03048780487802" r="7" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="149.60507069722087" y="132.03048780487802" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">VAL</text>
+  <circle cx="194.52462213554364" cy="80.30487804878048" r="7" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="194.52462213554364" y="67.30487804878048" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">BAR</text>
+  <circle cx="581.4822038030228" cy="195.67073170731723" r="7" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="581.4822038030228" y="182.67073170731723" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">PIR</text>
+  <circle cx="742.9400292540224" cy="419.6951219512195" r="7" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="742.9400292540224" y="406.6951219512195" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">PSD</text>
+  <rect x="580" y="30" width="185" height="80" rx="5" fill="white" stroke="#aaa" stroke-width="1" opacity="0.9"/>
+  <text x="588" y="48" font-size="16" font-weight="bold" fill="#222">Active Services</text>
+  <rect x="588" y="65" width="16" height="13" fill="#e41a1c" rx="2"/>
+  <text x="610" y="78" font-size="15" fill="#222">V2000: $93k</text>
+  <rect x="588" y="91" width="16" height="13" fill="#377eb8" rx="2"/>
+  <text x="610" y="104" font-size="15" fill="#222">V4000: $912k</text>
+</svg>

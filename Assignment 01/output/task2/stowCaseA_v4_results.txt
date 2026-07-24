@@ -1,0 +1,15 @@
+case=stowCaseA_v4
+task=2
+objective=4042
+runtime=30
+gap=0.0302
+lcg=1.1971
+tcg=-0.1258
+loading_time=4042
+qc1_moves=27
+qc2_moves=30
+overstowage_time=0
+n_overstow=0
+makespan=4042
+n_overstow_model=0
+timestamp=2026-06-24T15:01:58.135

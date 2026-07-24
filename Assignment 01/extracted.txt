@@ -1,0 +1,105 @@
+﻿=== PAGE 1 ===
+Stowage Planning Problem Assignment
+Introduction
+The ship MS Juliet is travelling on a route in northern Europe. The ship is currently docked in
+Rotterdam and will next visit Hamburg, Esbjerg, ˚Arhus, Gothenburg, and Copenhagen, in that
+order. The containers destined for Rotterdam have been unloaded, and the containers destined
+for the five remaining harbours must now be loaded on the ship. You have been asked to help
+the Captain with the loading plan. MS Juliet is a rather small container ship. It has eight bays,
+three tiers and four stacks (rows in the figure). The layout of the ship is shown on Figure 1.
+)*+,
+! " # $ & ' B (
+-./0,
+1.2/ #
+3./4 "
+!
+$
+-RS #
+3./4 " TR4,
+!
+! " # $ & ' B (
+)*+,
+Figure 1: Layout of the ship MS Juliet.
+Eachcellintheabovefigureisabletoholdaforty-footcontainer. Thatis, theshiphasroomfor
+8×3 = 24 stack positions per tier and 24×4 = 96 forty-foot containers in total. A forty-foot
+container can be placed on top of another forty-foot container, but not on top of an empty
+cell. We assume that only forty-foot containers are loaded on the ship. Each container has a
+destination port. Each container c has a certain weight W . A heavier container cannot be
+c
+stored upon a lighter container. The loading of the ship must satisfy certain balance constraints
+thatensurethattheshipisstableandabletohandleroughweatherwhensailingbetweenports.
+Consider the transversal and longitudinal centres of gravity (TCG, LCG) of the empty ship to
+be 0 (corresponding to mid-ship):
+1. The difference between the empty and the loaded LCG should not exceed LLCG = 3
+meters.
+2. The difference between the empty and the loaded TCG should not exceed LTCG = 0.07
+meters.
+1
+  -- Table 1 --
+['', '']
+  -- Table 2 --
+[None, '', '', '', '', '', '', '', '', None, '#']
+['', '', '', '', '', '', '', '', '', '', '"']
+[None, '', '', '', '', '', '', '', '', '', '!']
+  -- Table 3 --
+['', '', '', '', '', '', '', '', '', '$', None]
+['', '', '', '', '', '', '', '', '', '#', None]
+[None, None, None, None, None, None, None, None, None, None, 'TR4,']
+['', '', '', '', '', '', '', '', '', '"', None]
+['', '', '', '', '', '', '', '', '', '!', None]
+
+=== PAGE 2 ===
+Thepositionofeachcellintheshipisgivenbythecoordinate(i,j,k) = (bay,stack,tier). Some
+containers need to be refrigerated. Such containers require that the ship is able to provide
+electrical power. MS Juliet is only able to provide power in the cells with coordinates (i,j,k)
+where 1 ≤ i ≤ 5,2 ≤ j ≤ 3,1 ≤ k ≤ 2. You are provided with the current loading list the
+Captain has to plan (stowCaseA), plus a test case to further test your model (stowCaseB).
+Task 1 - Understand the data and implement the model
+Develop a mathematical model that finds a feasible loading of the containers that must be
+loaded in Rotterdam. The model should minimize the loading time (crane makespan). Assume
+that two cranes are available and that the first is assigned to bays 1 − 4, and the second to
+bays 5−8. The cranes can work in parallel. For each container c, the time it takes to load the
+container to a bay b is estimated in the parameter T (measured in seconds). You are provided
+bc
+with a partial model implementation. Add the missing parts and provide a table of results
+similar to the following one:
+stowCaseA stowCaseB
+Objective value
+Runtime (seconds)
+Optimality gap
+LCG (m)
+TCG (m)
+Loading time (seconds)
+No. moves for QC1 (bays 1–4)
+No. moves for QC2 (bays 5–8)
+Table 1: Results for the two test cases.
+Provide a visualization (textual or graphical) of the found solutions and verify the correctness
+of the results.
+Note: Should the model take too long to solve, consider imposing a time limit on the solver.
+Task 2 - Overstowage implementation
+The Captain looks at the solution and is impressed by what optimization can accomplish. How-
+ever, somecriticalissuesarespottedinyourplan. Anumberofcontainersareoverstowing. You
+are now asked to include the minimization of overstowage. The Captain estimates each over-
+stowage to take 30 extra seconds. Implement the changes in your model and show the results
+in a table like the one from Task 1. The table should have two extra rows: one showing the
+makespan and one showing the extra time spent due to overstowage. Comment on the results
+and compare them to those of Task 1.
+Definition: Overstowage is counted once per container position each time a container with a
+later discharge port is stowed above at least one container with an earlier discharge port.
+2
+
+=== PAGE 3 ===
+Task 3 - Implementing rules-of-thumb
+The Captain is not yet satisfied. Mixing containers with different discharge ports can be a
+problem at later ports. You are asked to implement a known planning rule-of-thumb in your
+model. Change the model to include the minimization of the number of discharge ports present
+in each stack (e.g. a stack with two containers destined to ˚Arhus and one to Copenhagen will
+have a value of 2, while a stack with only containers destined to the same discharge port will
+have a value of 1). Since it is hard to estimate a time coefficient for this objective, you will
+have to test a few values and provide your suggestion. Use the model results to motivate your
+choice (test at least 3 values). Use stowCaseA for your experiment.
+Deliverables
+• A Julia implementation.
+• A short report (max 3 pages) describing your models, the results you obtained.
+3
+

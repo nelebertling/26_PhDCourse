@@ -1,0 +1,9 @@
+instance,init_cols,final_cols,cg_iters,lp_obj,ip_obj,runtime_s
+med5_instance,20,30,11,618186.6,1.0048e6,7.2
+med8_cg_teaching_v1,56,76,20,842314.5,1.3176e6,85.6
+med5_instance,20,30,11,618186.6,1.0048e6,14.5
+med8_cg_teaching_v1,56,76,20,842314.5,1.3176e6,174.4
+med5_instance,20,30,11,618186.6,1.0048e6,24.9
+med8_cg_teaching_v1,56,76,20,842314.5,1.3176e6,129.0
+med5_instance,20,30,11,618186.6,1.0048e6,11.0
+med8_cg_teaching_v1,56,76,20,842314.5,1.3176e6,120.1

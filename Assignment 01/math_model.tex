@@ -1,0 +1,193 @@
+% ============================================================
+% Mathematical Model: Stowage Planning Problem
+% ============================================================
+% Include this file in your report via \input{math_model}
+% Required packages (add to your preamble):
+%   \usepackage{amsmath, amssymb}
+% ============================================================
+
+\subsection*{Sets}
+\begin{align*}
+  \mathcal{C}         &= \text{set of containers to be loaded} \\
+  \mathcal{B}         &= \{1, \ldots, 8\} \quad \text{bays} \\
+  \mathcal{S}         &= \{1, \ldots, 4\} \quad \text{stacks} \\
+  \mathcal{K}         &= \{1, 2, 3\} \quad \text{tiers} \\
+  \mathcal{P}         &= \text{ordered set of discharge ports (Hamburg, Esbjerg, \r{A}rhus, Gothenburg, Copenhagen)} \\
+  \mathcal{B}_1       &= \{1, 2, 3, 4\} \quad \text{bays assigned to crane QC1} \\
+  \mathcal{B}_2       &= \{5, 6, 7, 8\} \quad \text{bays assigned to crane QC2}
+\end{align*}
+
+\subsection*{Parameters}
+\begin{align*}
+  W_c         &= \text{weight of container } c \in \mathcal{C} \text{ (tonnes)} \\
+  T_{bc}      &= \text{time to load container } c \text{ into bay } b \text{ (seconds)} \\
+  d_c         &= \text{discharge port of container } c \in \mathcal{C},\quad d_c \in \mathcal{P} \\
+  r_c         &= 1 \text{ if container } c \text{ requires refrigeration, 0 otherwise} \\
+  R_{ijk}     &= 1 \text{ if cell } (i,j,k) \text{ has electrical power (refrigeration-capable), 0 otherwise} \\
+              & \quad R_{ijk} = 1 \iff 1 \le i \le 5,\ 2 \le j \le 3,\ 1 \le k \le 2 \\
+  \ell_i      &= \text{longitudinal coordinate of bay } i \text{ (m)} \\
+  \tau_j      &= \text{transversal coordinate of stack } j \text{ (m)} \\
+  \text{LLCG} &= 3 \text{ m} \quad \text{(maximum allowed longitudinal CG deviation)} \\
+  \text{LTCG} &= 0.07 \text{ m} \quad \text{(maximum allowed transversal CG deviation)}
+\end{align*}
+
+\subsection*{Decision Variables}
+\begin{align*}
+  x_{ijkc} &\in \{0, 1\}
+    &&\text{1 if container } c \text{ is placed in cell } (i,j,k), \text{ 0 otherwise} \\
+  M        &\ge 0
+    &&\text{crane makespan (seconds)}
+\end{align*}
+
+\subsection*{Objective Function --- Task~1}
+Minimise the crane makespan (the time at which both cranes finish loading):
+\begin{equation}
+  \min \quad M \label{eq:obj_t1}
+\end{equation}
+
+\subsection*{Constraints}
+
+\paragraph{C1 -- Container assignment.}
+Each container must be assigned to exactly one cell:
+\begin{equation}
+  \sum_{i \in \mathcal{B}} \sum_{j \in \mathcal{S}} \sum_{k \in \mathcal{K}}
+    x_{ijkc} = 1
+  \qquad \forall\, c \in \mathcal{C}
+  \label{eq:assign}
+\end{equation}
+
+\paragraph{C2 -- Cell capacity.}
+Each cell holds at most one container:
+\begin{equation}
+  \sum_{c \in \mathcal{C}} x_{ijkc} \le 1
+  \qquad \forall\, i \in \mathcal{B},\; j \in \mathcal{S},\; k \in \mathcal{K}
+  \label{eq:capacity}
+\end{equation}
+
+\paragraph{C3 -- Support (no floating containers).}
+A container may only be placed in tier $k > 1$ if there is a container in tier $k-1$ of the same column:
+\begin{equation}
+  \sum_{c \in \mathcal{C}} x_{ijkc}
+  \;\le\;
+  \sum_{c \in \mathcal{C}} x_{ij(k-1)c}
+  \qquad \forall\, i \in \mathcal{B},\; j \in \mathcal{S},\; k \in \mathcal{K} \setminus \{1\}
+  \label{eq:support}
+\end{equation}
+
+\paragraph{C4 -- Weight stacking.}
+A heavier container may not be placed on top of a lighter one.
+For any pair of containers $c, c' \in \mathcal{C}$ with $W_c > W_{c'}$, container $c$ (heavier)
+cannot occupy a higher tier than container $c'$ (lighter) in the same column:
+\begin{equation}
+  x_{ijkc} + x_{ijk'c'} \le 1
+  \qquad \forall\, c, c' \in \mathcal{C}:\; W_c > W_{c'},\;
+           \forall\, i,\; \forall\, j,\; \forall\, k > k'
+  \label{eq:weight}
+\end{equation}
+
+\paragraph{C5 -- Refrigeration.}
+Refrigerated containers may only be placed in powered cells:
+\begin{equation}
+  x_{ijkc} \le R_{ijk}
+  \qquad \forall\, c \in \mathcal{C}:\; r_c = 1,\;
+           \forall\, i \in \mathcal{B},\; j \in \mathcal{S},\; k \in \mathcal{K}
+  \label{eq:refrig}
+\end{equation}
+
+\paragraph{C6 -- Longitudinal centre of gravity (LCG).}
+\begin{equation}
+  -\text{LLCG} \cdot \sum_{c \in \mathcal{C}} W_c
+  \;\le\;
+  \sum_{i \in \mathcal{B}} \sum_{j \in \mathcal{S}} \sum_{k \in \mathcal{K}}
+    \sum_{c \in \mathcal{C}} \ell_i \cdot W_c \cdot x_{ijkc}
+  \;\le\;
+  \text{LLCG} \cdot \sum_{c \in \mathcal{C}} W_c
+  \label{eq:lcg}
+\end{equation}
+
+\paragraph{C7 -- Transversal centre of gravity (TCG).}
+\begin{equation}
+  -\text{LTCG} \cdot \sum_{c \in \mathcal{C}} W_c
+  \;\le\;
+  \sum_{i \in \mathcal{B}} \sum_{j \in \mathcal{S}} \sum_{k \in \mathcal{K}}
+    \sum_{c \in \mathcal{C}} \tau_j \cdot W_c \cdot x_{ijkc}
+  \;\le\;
+  \text{LTCG} \cdot \sum_{c \in \mathcal{C}} W_c
+  \label{eq:tcg}
+\end{equation}
+
+\paragraph{C8 -- Makespan linkage.}
+The makespan $M$ is lower bounded by the total loading time of each crane:
+\begin{align}
+  \sum_{i \in \mathcal{B}_1} \sum_{j \in \mathcal{S}} \sum_{k \in \mathcal{K}}
+    \sum_{c \in \mathcal{C}} T_{ic} \cdot x_{ijkc} &\le M
+  \label{eq:qc1} \\
+  \sum_{i \in \mathcal{B}_2} \sum_{j \in \mathcal{S}} \sum_{k \in \mathcal{K}}
+    \sum_{c \in \mathcal{C}} T_{ic} \cdot x_{ijkc} &\le M
+  \label{eq:qc2}
+\end{align}
+
+\paragraph{C9 -- Variable domains.}
+\begin{equation}
+  x_{ijkc} \in \{0, 1\}
+  \qquad \forall\, i,\, j,\, k,\, c;\quad M \ge 0
+  \label{eq:domain}
+\end{equation}
+
+% ============================================================
+\subsection*{Extension --- Task~2: Overstowage}
+% ============================================================
+
+A container $c$ is \emph{overstowing} at position $(i,j,k)$ if there exists a container $c'$
+with \emph{earlier} discharge port ($d_{c'} \prec d_c$) directly or transitively below it in
+the same column.  The Captain estimates each such event to cost 30 extra seconds.
+
+\paragraph{Additional variable.}
+\begin{align*}
+  o_c \in \{0,1\} && \text{1 if container } c \text{ is overstowing at its loaded position}
+\end{align*}
+
+\paragraph{Overstowage linking constraint.}
+For every pair $(c, c')$ with $d_{c'} \prec d_c$ and every column $(i,j)$ with $k > k'$:
+\begin{equation}
+  o_c \;\ge\; x_{ijkc} + x_{ijk'c'} - 1
+  \qquad \forall\, c, c' \in \mathcal{C}:\; d_{c'} \prec d_c,\;
+           \forall\, i,\; j,\; \forall\, k > k'
+  \label{eq:ovrlink}
+\end{equation}
+
+\paragraph{Objective --- Task~2.}
+\begin{equation}
+  \min \quad M + 30 \cdot \sum_{c \in \mathcal{C}} o_c
+  \label{eq:obj_t2}
+\end{equation}
+
+% ============================================================
+\subsection*{Extension --- Task~3: Discharge-Port Diversity}
+% ============================================================
+
+Let $n(i,j)$ be the number of distinct discharge ports present in column $(i,j)$.
+The objective trades off makespan against port mixing, controlled by weight $\alpha > 0$:
+
+\paragraph{Additional variable.}
+\begin{align*}
+  q_{ijp} \in \{0,1\} && \text{1 if port } p \in \mathcal{P}
+                          \text{ is present in column } (i,j)
+\end{align*}
+
+\paragraph{Port-presence linking constraint.}
+\begin{equation}
+  q_{ijp} \;\ge\; x_{ijkc}
+  \qquad \forall\, c:\; d_c = p,\; \forall\, k \in \mathcal{K},\;
+           \forall\, i \in \mathcal{B},\; j \in \mathcal{S}
+  \label{eq:portlink}
+\end{equation}
+
+\paragraph{Objective --- Task~3.}
+\begin{equation}
+  \min \quad M \;+\; \alpha \sum_{i \in \mathcal{B}} \sum_{j \in \mathcal{S}}
+               \sum_{p \in \mathcal{P}} q_{ijp}
+  \label{eq:obj_t3}
+\end{equation}
+where $\alpha$ is tested over several values (e.g.\ $\alpha \in \{10, 30, 60\}$) to balance
+the two competing objectives.
