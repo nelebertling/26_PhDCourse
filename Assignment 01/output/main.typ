@@ -53,10 +53,10 @@ The full Julia implementation is available at
 // Re-run stowage_model.jl to refresh these numbers.
 Both instances are solved to proven optimality (gap $= 0$) in a few seconds under
 the 60 s Gurobi limit, at 7 s for Case A and 6 s for Case B. The optimal makespan is
-3923 s for Case A and 6676 s for Case B. The two cranes are well balanced: QC1 and
+3923 s for Case A and 6676 s for Case B. The two cranes are well balanced. QC1 and
 QC2 perform 27 and 30 moves in Case A and 48 in Case B, so the makespan is
 set by the busier crane and idle time is minimal. All stability limits are respected
-after the two-sided centre-of-gravity constraints: Case A has $"LCG" = 1.40$ m and
+after the two-sided centre-of-gravity constraints. Case A has $"LCG" = 1.40$ m and
 $"TCG" = 0.041$ m, Case B has $"LCG" = -0.47$ m and $"TCG" = -0.045$ m, all inside
 $abs("LCG") <= 3$ m and $abs("TCG") <= 0.07$ m. The stowage grids in the appendix
 confirm the structural rules: heavier containers sit below lighter ones, no container
@@ -111,7 +111,7 @@ each solved to optimality (gap $= 0$). Increasing $alpha$ only rescales the obje
 ($4000 + 25 alpha = 4250, 4750, 5500$ s) without changing the solution, because
 25 port-stacks is the minimum the model reaches even at the largest weight and is
 already attained at $alpha = 10$. I therefore recommend a moderate
-$alpha = 30$ s per port-stack: it keeps the diversity term clearly dominant over the
+$alpha = 30$ s per port-stack. It keeps the diversity term clearly dominant over the
 second-scale makespan differences, yet is not so large that it would needlessly
 sacrifice makespan on harder instances where the two objectives genuinely compete.
 Enforcing the rule raises the makespan from 3923 s (Task 1) to 4000 s, about a 2%

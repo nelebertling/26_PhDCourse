@@ -4,7 +4,7 @@
 
 All three formulations minimise $C_"max" + 30 dot "penalty"$ but differ in how they
 detect overstowage. *V1* penalises a container only against its immediate lower
-neighbour; with three tiers it can miss a tier-3 container overstowing a tier-1
+neighbour. With three tiers it can miss a tier-3 container overstowing a tier-1
 container when the pair is not adjacent, so it may _under-count_ them. *V2* closes this
 gap by adding one big-$M$ constraint for every tier pair $(t_u, t_l)$, covering all
 cross-tier violations. *V3* replaces the big-$M$ with a cell-based set-packing
@@ -14,7 +14,7 @@ tighter LP relaxation because it avoids the large $M$ coefficient.
 
 *Results.* On both instances every formulation reaches *zero overstowage*
 (@tab:task2). The makespans are almost identical (Case A 3960–3961 s, Case B
-6682–6696 s) and all stability limits hold. The differences are in solver behaviour:
+6682–6696 s) and all stability limits hold. The differences are in solver behaviour.
 V1 and V3 close the optimality gap to $0$ on Case B within the 60 s limit, whereas
 V2's $O(abs(cal(T))^2)$ big-$M$ constraints leave a small residual gap (0.004).
 Relative to Task 1, eliminating overstowage costs only about 1% of makespan on
