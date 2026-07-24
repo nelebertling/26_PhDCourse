@@ -238,3 +238,10 @@ branch-and-price the integer solution is optimal only over the priced columns, a
 gap to the LP relaxation shows there is room to improve. The most valuable extensions would be
 a proper branch-and-price scheme and a larger CG iteration budget so that med8 can fully
 converge.
+
+= Declaration on the Use of AI Tools
+
+In preparing this assignment I used Claude (Anthropic) as a support tool. It assisted me
+with refining the report text and with coding the visualisations and result tables. I
+reviewed and verified all code and results myself and take full responsibility for the
+content of this work.

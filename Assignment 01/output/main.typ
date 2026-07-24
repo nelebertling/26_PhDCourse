@@ -122,6 +122,13 @@ cost, in exchange for substantially cleaner, more homogeneous stacks.
   caption: [Task 3 results on stowCaseA for $alpha in {10, 30, 60}$.],
 ) <tab:task3>
 
+= Declaration on the Use of AI Tools
+
+In preparing this assignment I used Claude (Anthropic) as a support tool. It assisted me
+with refining the report text and with coding the visualisations and result tables. I
+reviewed and verified all code and results myself and take full responsibility for the
+content of this work.
+
 
 //new page
 
