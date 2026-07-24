@@ -3,7 +3,7 @@
 // Built based on #link("https://www.overleaf.com/latex/templates/template-university-of-vienna/brhjgbvnzfmn")[UniVie's official Overleaf template]. This Overleaf repo is under CC BY 4.0.
 
 #let custom-blue = rgb(0, 99, 166)
-#let buffer-space = 25pt  // Define the buffer space as a variable
+#let buffer-space =25pt  // Define the buffer space as a variable
 
 // Template function to apply all settings
 #let template-univie(
@@ -14,9 +14,9 @@
   // Page settings
   set page(
     paper: "a4",
-    margin: (top: 2.5cm + buffer-space, bottom: 2.5cm, left: 2cm, right: 2cm),
+    margin: (top: 2cm + buffer-space, bottom: 2cm, left: 2cm, right: 2cm),
     header: context if here().page() != 1 [
-      #block(height: 30pt)[
+      #block(height: 0pt)[
         #align(bottom)[
           #grid(
             columns: (auto, 1fr, auto),
@@ -106,7 +106,7 @@
   // TOC entry formatting.
   // \l@section: \bfseries, no dot fill, \addvspace{1.0em}, number indent 1.5em
   //   hyperref: text is blue link, page number is black (not a link)
-  // \l@subsection: \@dottedtocline{2}{1.5em}{2.3em} — regular weight, dot leaders
+  // \l@subsection: \@dottedtocline{2}{1.5em}{2.3em}, regular weight, dot leaders
   show outline.entry: it => {
     let el = it.element
     let loc = el.location()
@@ -152,9 +152,9 @@
 // Title page logo
 #let title-logo = align(left)[
   #v(1em-buffer-space)
-  #image("logo.pdf", width: 40%)
+  #image("logo.pdf", width: 25%)
   // LaTeX: \textfloatsep (20pt) + \null line (13.6pt) + \vskip 2em (22pt) ≈ 55.6pt
-  #v(55.6pt)
+  #v(0pt)
 ]
 
 // Title block matching LaTeX \@maketitle:
@@ -180,7 +180,7 @@
       #title
     ]
 
-    #v(1.2em)
+    #v(1em)
 
     #text(size: 12pt)[
       #author - #email
@@ -192,7 +192,7 @@
       #datetime.today().display("[month repr:long] [day], [year]"), Vienna
     ]
 
-    #v(1.8em)
+    #v(1em)
   ]
 }
 

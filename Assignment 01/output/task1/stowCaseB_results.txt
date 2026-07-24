@@ -1,11 +1,11 @@
 case=stowCaseB
 task=1
 objective=6676
-runtime=38
+runtime=6
 gap=0.0000
-lcg=0.2299
-tcg=-0.1421
+lcg=-0.4730
+tcg=-0.0449
 loading_time=6676
 qc1_moves=48
 qc2_moves=48
-timestamp=2026-06-24T20:06:34.223
+timestamp=2026-07-24T11:46:09.371

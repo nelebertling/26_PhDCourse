@@ -1,4 +1,4 @@
-using JuMP, HiGHS, Printf
+using JuMP, Gurobi, Printf
 include("report_utils.jl")
 
 # ── Data reader ───────────────────────────────────────────────────────────────
@@ -91,8 +91,8 @@ function main(filename::String, case_name::String; task::Int=1, report::Bool=tru
                   L_lcg, L_tcg, bayLcg, rowTcg, QCSplit,
                   n, d, w, reef, t)
 
-    m = Model(HiGHS.Optimizer)
-    set_time_limit_sec(m, 300.0)
+    m = Model(Gurobi.Optimizer)
+    set_time_limit_sec(m, 60.0)
 
     # ── Variables (all tasks) ─────────────────────────────────────────────────
     @variable(m, x[B, R, T, C], Bin)   # x[b,r,tier,c] = 1 if container c in cell (b,r,tier)
@@ -136,13 +136,22 @@ function main(filename::String, case_name::String; task::Int=1, report::Bool=tru
     # ── Constraints (all tasks) ───────────────────────────────────────────────
 
     # 1. transversal and longitudinal centers of gravity
-    @constraint(m, TCG[p in P], sum(rowTcg[r]*w[c]*x[b,r,tier,c] for b in B, r in R, tier in T, c in C if d[c]>p)
+    #    Two-sided |CG| <= L, checked on every voyage leg. p = 0 is the departure
+    #    leg with ALL containers onboard (the fully-loaded ship); p = 1..nPorts-1
+    #    are the legs after each discharge port. {c : d[c] > p} = cargo still aboard.
+    @constraint(m, TCGub[p in 0:nPorts], sum(rowTcg[r]*w[c]*x[b,r,tier,c] for b in B, r in R, tier in T, c in C if d[c]>p)
         <=
         L_tcg*sum(w[c] for c in C if d[c]>p))
+    @constraint(m, TCGlb[p in 0:nPorts], sum(rowTcg[r]*w[c]*x[b,r,tier,c] for b in B, r in R, tier in T, c in C if d[c]>p)
+        >=
+        -L_tcg*sum(w[c] for c in C if d[c]>p))
 
-    @constraint(m, LCG[p in P], sum(bayLcg[b]*w[c]*x[b,r,tier,c] for b in B, r in R, tier in T, c in C if d[c]>p)
+    @constraint(m, LCGub[p in 0:nPorts], sum(bayLcg[b]*w[c]*x[b,r,tier,c] for b in B, r in R, tier in T, c in C if d[c]>p)
         <=
         L_lcg*sum(w[c] for c in C if d[c]>p))
+    @constraint(m, LCGlb[p in 0:nPorts], sum(bayLcg[b]*w[c]*x[b,r,tier,c] for b in B, r in R, tier in T, c in C if d[c]>p)
+        >=
+        -L_lcg*sum(w[c] for c in C if d[c]>p))
 
     # 2. all containers must be loaded
     @constraint(m, loadAllContainers[c in C], sum(x[b,r,tier,c] for b in B, r in R, tier in T) == 1)

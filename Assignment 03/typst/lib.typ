@@ -14,7 +14,7 @@
   // Page settings
   set page(
     paper: "a4",
-    margin: (top: 2.5cm + buffer-space, bottom: 2.5cm, left: 2cm, right: 2cm),
+    margin: (top: 2cm + buffer-space, bottom: 2cm, left: 2cm, right: 2cm),
     header: context if here().page() != 1 [
       #block(height: 30pt)[
         #align(bottom)[
@@ -152,9 +152,9 @@
 // Title page logo
 #let title-logo = align(left)[
   #v(1em-buffer-space)
-  #image("logo.pdf", width: 40%)
+  #image("logo.pdf", width: 20%)
   // LaTeX: \textfloatsep (20pt) + \null line (13.6pt) + \vskip 2em (22pt) ≈ 55.6pt
-  #v(55.6pt)
+  #v(20pt)
 ]
 
 // Title block matching LaTeX \@maketitle:

@@ -1,1 +1,1 @@
-total_ports_per_stack=60
+total_ports_per_stack=63
